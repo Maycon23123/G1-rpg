@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O mandato do presidente Amigo | G1 Issriel</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><div id="topo"></div><main><div class="wrap" id="conteudo"></div></main><footer id="rodape"></footer>
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script>
+renderShell("mandato");
+const FEITOS = [
+  ["Economia", "💰", "A economia do país ganhou fôlego durante o governo, com ampliação do comércio e da indústria. Comerciantes ouvidos pelo portal dizem que as vendas cresceram ao longo do mandato."],
+  ["Educação", "📚", "Investimento pesado em educação, com novas escolas técnicas em cidades do interior, reforma de prédios escolares e programas de merenda."],
+  ["Defesa contra criaturas", "🗡️", "Investimento forte em armas e equipamentos contra criaturas mágicas e não mágicas, reforçando a defesa das cidades."],
+  ["Resposta à infecção", "🧪", "Uma infecção dizimou uma vila durante o mandato, mas não passou dali e não feriu ninguém ao redor, o que o governo atribui à rapidez da resposta."],
+  ["Ordem e Progresso", "⚖️", "Lema do governo. Aliados dizem que o país nunca foi tão organizado; adversários questionam o custo político da firmeza."],
+  ["Estradas e obras", "🛣️", "Programa de recuperação de estradas e pontes que liga cidades do interior à capital, com obras entregues em várias regiões."],
+  ["Saúde", "🏥", "Campanhas de vacinação e reforma de hospitais regionais, com foco em cidades distantes da capital."],
+  ["Programas sociais", "🤲", "Programa de auxílio a famílias de baixa renda e de merenda escolar, com cadastro simplificado."],
+  ["Tecnologia", "🔧", "Apoio a feiras de tecnologia, como a realizada em Resilia, e incentivo à formação de técnicos."],
+  ["Acordos comerciais", "📜", "Acordos de comércio com cidades e regiões produtoras, ampliando a circulação de mercadorias."]
+];
+const LINHA = [
+  ["Início do mandato", "Amigo assume a Presidência, com discurso que emociona multidões e apresenta o lema Ordem e Progresso."],
+  ["Primeiro ano", "Lançamento do plano de escolas técnicas e do programa de recuperação de estradas."],
+  ["A infecção na vila", "Uma infecção dizima uma vila, mas é contida no local, sem atingir os arredores."],
+  ["Defesa reforçada", "Governo investe pesado em armas contra criaturas mágicas e não mágicas."],
+  ["Lei sobre Mygeeto", "Presidente sanciona lei que impede Kris e seus Supervisores de saírem da região sem permissão prévia."],
+  ["Hoje", "Amigo tenta a reeleição em meio à guerra civil e a dúvidas de parte do eleitorado."]
+];
+$("#conteudo").innerHTML = `<div class="grid"><section>
+  <div class="card cand-head"><div class="img" style="--c1:#9c0f06;--c2:#e8473a"><span>🤝</span></div>
+   <div class="txt"><div class="chapeu">Especial · Retrospectiva</div><h1>O mandato do presidente Amigo</h1>
+   <span class="slogan">Ordem e Progresso</span>
+   <p>Cativante, capaz de mover multidões e descrito como extremamente competente, Amigo tenta a reeleição. Veja o que o governo fez, o que ainda divide opiniões e o que dizem os moradores.</p>
+   <a class="btn" href="candidato.html?id=amigo">Perfil do candidato</a></div></div>
+  <div class="stats"><div><b>74%</b>Aprovação (enquete do portal)</div><div><b>+12</b>Escolas técnicas (estimativa do governo)</div><div><b>1</b>Infecção contida em uma vila</div><div><b>3</b>Pilares: economia, educação, defesa</div></div>
+  <p class="aviso">Números de aprovação fictícios, apenas para ambientação.</p>
+  <h2 class="sec-title" style="margin-top:26px">Principais realizações</h2>
+  <div class="cards two">${FEITOS.map(f => `<div class="card" style="padding:16px"><div style="font-size:34px">${f[1]}</div><h3 style="margin:6px 0">${f[0]}</h3><p style="font-size:14px;margin:0;color:#444">${f[2]}</p></div>`).join("")}</div>
+  <h2 class="sec-title" style="margin-top:26px">Linha do tempo</h2>
+  <div class="box"><div class="timeline">${LINHA.map(l => `<div class="ev"><b>${l[0]}</b><div>${l[1]}</div></div>`).join("")}</div></div>
+  <div class="box polemica"><h2>⚠️ Medida polêmica: a lei de Mygeeto</h2>
+   <p>Por lei do atual presidente, Kris e seus Supervisores não podem sair da região de Mygeeto sem permissão prévia. O governo trata a medida como segurança. Em Mygeeto, onde Kris é considerado herói e a criminalidade desapareceu, moradores criticam a restrição; no resto do país, muitos veem Kris como radical ou vilão.</p>
+   <a class="btn" href="materia.html?id=lei-kris">Leia a matéria</a></div>
+  <div class="box polemica"><h2>🎭 O mistério das faixas</h2>
+   <p>O presidente usa faixas no rosto, o que o torna suspeito para alguns. Parte da população duvida de sua veracidade e se pergunta se vota nele de novo, mesmo reconhecendo a competência.</p>
+   <a class="btn" href="materia.html?id=aprovacao-amigo">Leia a matéria</a></div>
+  <div class="box"><h2>O que dizem os moradores</h2>
+   <blockquote>“Ele é competente, ninguém nega.”<cite>— Rita Gomes, cabeleireira</cite></blockquote>
+   <blockquote>“A estrada que ele fez encurtou minha viagem em duas horas.”<cite>— Osvaldo, 52 anos, caminhoneiro</cite></blockquote></div>
+  </section><aside>${sidebar()}</aside></div>`;
+renderEnquete("#enquete-mini");
+</script></body></html>
