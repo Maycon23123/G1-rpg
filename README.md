@@ -14,3 +14,7 @@ Portal de notícias fictício de Issriel (campanha de RPG). HTML, CSS e JavaScri
 - `eleicoes.html`, `candidato.html?id=...` — eleições
 - `mandato.html` — mandato do presidente Amigo
 - `assets/data.js` — todo o conteúdo editável
+
+## Publicar no Netlify
+- Pelo Git: em app.netlify.com, "Add new site > Import an existing project", escolha este repositório. Deixe o build command vazio e o publish directory como `.` (o `netlify.toml` já define isso).
+- Sem Git: abra https://app.netlify.com/drop e arraste a pasta do projeto (descompactada).
