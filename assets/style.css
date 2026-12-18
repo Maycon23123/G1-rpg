@@ -131,3 +131,10 @@ footer .fim{border-top:1px solid #444;margin-top:20px;padding-top:12px;font-size
   .cards,.cards.two{grid-template-columns:1fr}
   .datebox{display:none}
 }
+
+/* fotos dos candidatos */
+.img.foto{background:#111;overflow:hidden}
+.img.foto::after{display:none}
+.img.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cand-cards .img.foto{min-height:0;aspect-ratio:3/4}
+.cand-head .img.foto{min-height:300px}

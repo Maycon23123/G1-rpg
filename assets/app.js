@@ -15,6 +15,10 @@ function cardHtml(m) {
     <p>${esc(m.sub)}</p>${hora(m)}</div></a>`;
 }
 
+function candImg(c, nome) {
+  return `<div class="img foto" style="--c1:${c.cor[0]};--c2:${c.cor[1]}"><img src="${c.foto}" alt="${esc(nome || c.nome)}" style="object-position:${c.fotoPos}" loading="lazy"></div>`;
+}
+
 function renderShell(ativo) {
   const menu = Object.entries(CATS).map(([k, v]) =>
     `<a href="${k === "eleicoes" ? "eleicoes.html" : "editoria.html?cat=" + k}" class="${ativo === k ? "on" : ""}">${v.nome}</a>`).join("");
@@ -143,7 +147,7 @@ function paginaEleicoes() {
   $("#conteudo").innerHTML = `<div class="grid"><section>
     <h1 class="sec-title" style="font-size:20px">Eleições para presidente de Issriel</h1>
     <div class="cand-cards">${Object.entries(CANDIDATOS).map(([k, c]) => `<a class="card" href="candidato.html?id=${k}">
-      <div class="img" style="--c1:${c.cor[0]};--c2:${c.cor[1]}"><span>${c.icone}</span></div>
+      ${candImg(c)}
       <div class="txt"><div class="chapeu">Candidato(a)</div><h3 class="t" style="margin:2px 0">${esc(c.nome)}</h3><p style="font-size:13px;margin:0">“${esc(c.slogan)}”</p></div></a>`).join("")}</div>
     <div class="box"><h2>Enquete do portal</h2><div id="enquete-grande"></div></div>
     <h2 class="sec-title" style="margin-top:26px">Cobertura</h2>
@@ -157,7 +161,7 @@ function paginaCandidato() {
   renderShell("eleicoes"); document.title = c.nome + " | G1 Issriel";
   const mats = MATERIAS.filter(m => m.titulo.toLowerCase().includes(c.nome.split(" ")[0].toLowerCase()) || (k === "amigo" && ["aprovacao-amigo", "lei-kris"].includes(m.id)));
   $("#conteudo").innerHTML = `<div class="grid"><section>
-    <div class="card cand-head"><div class="img" style="--c1:${c.cor[0]};--c2:${c.cor[1]}"><span>${c.icone}</span></div>
+    <div class="card cand-head">${candImg(c)}
       <div class="txt"><div class="chapeu">${esc(c.cargo)}</div><h1>${esc(c.nome)}</h1><span class="slogan">${esc(c.slogan)}</span><p>${esc(c.perfil)}</p>
       ${k === "amigo" ? `<a class="btn" href="mandato.html">Ver o mandato completo</a>` : ""}</div></div>
     <div class="box"><h2>Propostas</h2><ul>${c.propostas.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>

@@ -11,6 +11,7 @@ const CATS = {
 
 const CANDIDATOS = {
   amigo: {
+    foto: "assets/img/amigo.jpg", fotoPos: "center",
     nome: "Amigo", cargo: "Presidente da República — candidato à reeleição", icone: "🤝", cor: ["#b3120a", "#e8473a"],
     slogan: "Ordem e Progresso. De novo.",
     perfil: "Atual presidente de Issriel, Amigo é conhecido por discursos que movem multidões e por usar faixas no rosto, marca registrada que divide opiniões. Busca o segundo mandato apoiado na imagem de competência administrativa.",
@@ -29,6 +30,7 @@ const CANDIDATOS = {
     apoiadores: ["Base governista no Congresso", "Associações de comerciantes", "Sindicatos de professores"]
   },
   natsumi: {
+    foto: "assets/img/natsumi.jpg", fotoPos: "center",
     nome: "Natsumi", cargo: "Candidata à Presidência da República", icone: "🌸", cor: ["#a0124f", "#e0558f"],
     slogan: "Respeito não se pede, se conquista.",
     perfil: "Esposa de Satoshi e apoiada pela família Nosuno, Natsumi é descrita por aliados como uma mulher de respeito e forte. Diz que, se eleita, lidará rapidamente com o céu e o inferno se metendo cada vez mais na terra, e defende que criaturas malignas não são necessariamente más e merecem alguma chance.",
@@ -47,6 +49,7 @@ const CANDIDATOS = {
     apoiadores: ["Família Nosuno", "Satoshi", "Movimentos pela convivência entre raças"]
   },
   yachiru: {
+    foto: "assets/img/yachiru.jpg", fotoPos: "top",
     nome: "Yachiru", cargo: "Candidata à Presidência da República", icone: "🕊️", cor: ["#1b5fa8", "#5aa5e6"],
     slogan: "A paz também é uma estratégia.",
     perfil: "A mais jovem entre os candidatos, Yachiru é descrita como bondosa e conta com o apoio de Luci. Quer trazer mais paz ao país e lidar com a guerra civil da forma mais pacífica possível.",
@@ -65,6 +68,7 @@ const CANDIDATOS = {
     apoiadores: ["Luci", "Coletivos de jovens", "Voluntários de abrigos e hospitais"]
   },
   sparrow: {
+    foto: "assets/img/sparrow.jpg", fotoPos: "top",
     nome: "Gehrman Sparrow", cargo: "Candidato à Presidência da República", icone: "🎩", cor: ["#3b3b4f", "#7a7a99"], 
     slogan: "Gestão que funciona. Negócio que cresce.",
     perfil: "Elegante e de fala calculada, Gehrman Sparrow é dono de um cassino e de algumas minas de minérios, além de uma usina de energia que abastece parte do Oeste. Apoiado por figuras importantes, apresenta-se como um gestor responsável, capaz de conduzir negócios avançados.",
