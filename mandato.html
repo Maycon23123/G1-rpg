@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>O mandato do presidente Amigo | G1 Issriel</title><link rel="stylesheet" href="assets/style.css"></head>
 <body><div id="topo"></div><main><div class="wrap" id="conteudo"></div></main><footer id="rodape"></footer>
-<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script src="assets/data.js"></script><script src="assets/materias-a.js"></script><script src="assets/materias-b.js"></script><script src="assets/materias-c.js"></script><script src="assets/app.js"></script>
 <script>
 renderShell("mandato");
 const FEITOS = [
@@ -33,6 +33,13 @@ $("#conteudo").innerHTML = `<div class="grid"><section>
    <a class="btn" href="candidato.html?id=amigo">Perfil do candidato</a></div></div>
   <div class="stats"><div><b>74%</b>Aprovação (enquete do portal)</div><div><b>+12</b>Escolas técnicas (estimativa do governo)</div><div><b>1</b>Infecção contida em uma vila</div><div><b>3</b>Pilares: economia, educação, defesa</div></div>
   <p class="aviso">Números de aprovação fictícios, apenas para ambientação.</p>
+  <div class="box bio"><h2>Retrospectiva: os anos de Ordem e Progresso</h2>
+   <p>Quando assumiu a Presidência, Amigo prometeu um país mais organizado e mais próximo de seus cidadãos. O lema Ordem e Progresso apareceu em faixas, cartazes e até em muros de escolas. Para muitos moradores, o que parecia slogan virou rotina: ruas mais bem cuidadas, serviços mais regulares e um governo que, mesmo criticado, é visto como competente.</p>
+   <p>Um dos momentos mais lembrados foi a infecção que dizimou uma vila. O governo agiu rapidamente, isolou a área e acompanhou de perto a situação. A infecção não passou dali e não feriu ninguém ao redor. Moradores de cidades vizinhas contam que, na época, as conversas em casa giravam em torno da notícia, e que a sensação de alívio foi enorme quando o risco passou.</p>
+   <p>Na economia, comerciantes de várias cidades dizem que o ritmo das vendas cresceu. Feiras ficaram mais cheias, estradas foram recuperadas e a circulação de mercadorias ficou mais fácil. Em Bespin, uma feirante conta que pela primeira vez conseguiu ampliar a barraca. Em Resilia, donos de oficinas falam em mais encomendas e mais clientes.</p>
+   <p>Na educação, o governo investiu pesado em escolas técnicas, reformas de prédios e merenda. Professores relatam turmas mais equipadas e alunos mais interessados. Ao mesmo tempo, o governo investiu pesado em armas contra criaturas mágicas e não mágicas, o que, segundo aliados, deu mais segurança às cidades. Críticos questionam o tamanho da verba destinada à defesa, mas reconhecem que o país não sofreu invasões graves.</p>
+   <p>Nos bastidores, assessores descrevem um presidente de rotina intensa: acorda cedo, lê relatórios, recebe prefeitos sem hora marcada e gosta de visitar cidades pequenas. Em viagens, costuma parar em padarias de beira de estrada, onde conversa com fregueses. Em eventos, fala de improviso, e a plateia costuma responder em coro.</p>
+   <p>Nem tudo, porém, é aprovação. As faixas no rosto, a lei que restringe Kris e seus Supervisores a Mygeeto e a forma firme de lidar com a guerra civil geram debate. A dúvida que paira sobre o eleitor é se a competência basta para votar de novo.</p></div>
   <h2 class="sec-title" style="margin-top:26px">Principais realizações</h2>
   <div class="cards two">${FEITOS.map(f => `<div class="card" style="padding:16px"><div style="font-size:34px">${f[1]}</div><h3 style="margin:6px 0">${f[0]}</h3><p style="font-size:14px;margin:0;color:#444">${f[2]}</p></div>`).join("")}</div>
   <h2 class="sec-title" style="margin-top:26px">Linha do tempo</h2>

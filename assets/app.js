@@ -5,8 +5,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const byId = id => MATERIAS.find(m => m.id === id);
 
 function imgBlock(m, extra = "") {
-  const c = CATS[m.cat];
-  return `<div class="img ${extra}" style="--c1:${c.cor[0]};--c2:${c.cor[1]}"><span>${c.icone}</span></div>`;
+  const c = CATS[m.cat], cor = m.cor || c.cor;
+  return `<div class="img ${extra}" style="--c1:${cor[0]};--c2:${cor[1]}"><span>${m.icone || c.icone}</span></div>`;
 }
 function hora(m) { return m.ao_vivo ? `<span class="live">AO VIVO</span>` : `<span class="hora">${esc(m.tempo)}</span>`; }
 function cardHtml(m) {
@@ -133,7 +133,15 @@ function paginaEditoria() {
 function paginaMateria() {
   const m = byId(qs.get("id")) || MATERIAS[0]; renderShell(m.cat);
   document.title = m.titulo + " | G1 Issriel";
-  const corpo = m.corpo.map((p, i) => `<p>${esc(p)}</p>` + (i === 1 ? `<blockquote>“${esc(m.citacao[0])}”<cite>— ${esc(m.citacao[1])}</cite></blockquote>` : "")).join("");
+  let np = 0;
+  const corpo = m.corpo.map(p => {
+    if (p.startsWith("## ")) return `<h2 class="inter">${esc(p.slice(3))}</h2>`;
+    np++;
+    let h = `<p>${esc(p)}</p>`;
+    if (np === 2 && m.citacao) h += `<blockquote>“${esc(m.citacao[0])}”<cite>— ${esc(m.citacao[1])}</cite></blockquote>`;
+    if (np === 5 && m.citacao2) h += `<blockquote>“${esc(m.citacao2[0])}”<cite>— ${esc(m.citacao2[1])}</cite></blockquote>`;
+    return h;
+  }).join("");
   const rel = MATERIAS.filter(x => x.cat === m.cat && x.id !== m.id).slice(0, 4);
   $("#conteudo").innerHTML = `<div class="grid"><section>
     <article class="mat"><div class="chapeu">${CATS[m.cat].nome}</div><h1>${esc(m.titulo)}</h1><p class="sub">${esc(m.sub)}</p>
@@ -164,6 +172,7 @@ function paginaCandidato() {
     <div class="card cand-head">${candImg(c)}
       <div class="txt"><div class="chapeu">${esc(c.cargo)}</div><h1>${esc(c.nome)}</h1><span class="slogan">${esc(c.slogan)}</span><p>${esc(c.perfil)}</p>
       ${k === "amigo" ? `<a class="btn" href="mandato.html">Ver o mandato completo</a>` : ""}</div></div>
+    <div class="box bio"><h2>Perfil completo</h2>${(c.historia || []).map(p => `<p>${esc(p)}</p>`).join("")}</div>
     <div class="box"><h2>Propostas</h2><ul>${c.propostas.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
     <div class="box"><h2>Agenda de campanha</h2><div class="agenda">${c.agenda.map(a => `<div><b>${esc(a[0])}</b><span>${esc(a[1])}</span></div>`).join("")}</div></div>
     <div class="box"><h2>Apoiadores</h2><div class="pills">${c.apoiadores.map(a => `<span>${esc(a)}</span>`).join("")}</div></div>
